@@ -1,5 +1,5 @@
 // 電波がなくても開けるように、アプリのファイルを端末に保存しておく
-const CACHE = 'meibun-v1'; // ファイルを直したら数字を上げる
+const CACHE = 'memoel-v2'; // ファイルを直したら数字を上げる
 const FILES = [
   './', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'fonts/NotoSansJP.woff2',

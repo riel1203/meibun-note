@@ -355,7 +355,7 @@ function renderTrash() {
 /* ===== Markdown 書き出し ===== */
 $('#s-export').addEventListener('click', () => {
   const arr = active().sort((a, b) => String(a.created).localeCompare(String(b.created)));
-  const out = [`# 名文ノート（${now().slice(0, 10)} 書き出し・${arr.length} 件）`, ''];
+  const out = [`# Memoel（${now().slice(0, 10)} 書き出し・${arr.length} 件）`, ''];
   for (const n of arr) {
     out.push(...String(n.text).split('\n').map((l) => '> ' + l), '');
     for (const f of FIELDS) {
@@ -366,7 +366,7 @@ $('#s-export').addEventListener('click', () => {
   const blob = new Blob([out.join('\n')], { type: 'text/markdown;charset=utf-8' });
   const a = el('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `meibun-${now().slice(0, 10)}.md`;
+  a.download = `memoel-${now().slice(0, 10)}.md`;
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 });
