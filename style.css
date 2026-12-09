@@ -1,0 +1,121 @@
+/* ===== フォント ===== */
+@font-face {
+  font-family: "Noto Sans JP";
+  src: url("fonts/NotoSansJP.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* ===== 色と大きさ（ここを変えれば全体が変わります） ===== */
+:root {
+  --bg: #ffffff;
+  --text: #1a1a1a;
+  --muted: #6b6b6b;
+  --line: #e3e3e3;
+  --soft: #f5f5f5;
+  --accent: #1a5fb4;
+  --danger: #a33;
+  --fs: 17px;
+}
+html[data-size="s"] { --fs: 15px; }
+html[data-size="m"] { --fs: 17px; }
+html[data-size="l"] { --fs: 20px; }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  /* 韓国語は Noto Sans JP に無いので、端末のゴシック体で表示 */
+  font-family: "Noto Sans JP", "Noto Sans KR", "Noto Sans CJK KR",
+    "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-size: var(--fs);
+  line-height: 1.7;
+}
+a { color: var(--accent); text-decoration: none; }
+[hidden] { display: none !important; }
+
+/* ===== 上のバー ===== */
+.bar {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 16px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.title { color: var(--text); font-weight: 600; margin-right: auto; }
+.icon-btn { padding: 4px 8px; font-size: 0.9em; }
+.add { font-size: 1.4em; line-height: 1; }
+.pending { font-size: 0.75em; color: var(--muted); }
+
+main { max-width: 720px; margin: 0 auto; padding: 0 16px 48px; }
+
+/* ===== 一覧 ===== */
+.tools { padding: 12px 0 4px; }
+.row { display: flex; gap: 8px; margin-top: 8px; }
+.row select { flex: 1; min-width: 0; }
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { border-bottom: 1px solid var(--line); }
+.list a, .list .item {
+  display: block; padding: 12px 0; color: var(--text);
+}
+.one-line {
+  display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.sub { display: block; font-size: 0.75em; color: var(--muted); }
+.list .item { display: flex; align-items: center; gap: 8px; }
+.list .item .one-line { flex: 1; min-width: 0; }
+
+/* ===== 全文 ===== */
+.back { display: inline-block; margin: 12px 0; font-size: 0.9em; }
+.full {
+  margin: 8px 0 16px; padding: 0;
+  font-size: 1.15em; line-height: 1.9;
+  white-space: pre-wrap; word-break: break-word;
+}
+.memo { white-space: pre-wrap; background: var(--soft); padding: 8px 12px; border-radius: 6px; }
+.memo:empty { display: none; }
+.tags span, .chips button {
+  display: inline-block; margin: 0 6px 6px 0; padding: 0 10px;
+  font-size: 0.8em; color: var(--accent);
+  border: 1px solid var(--accent); border-radius: 999px; background: none;
+  font-family: inherit;
+}
+
+/* ===== フォーム ===== */
+label { display: block; margin: 14px 0 0; font-size: 0.85em; color: var(--muted); }
+input, select, textarea {
+  display: block; width: 100%; margin-top: 4px;
+  padding: 8px 10px;
+  font: inherit; font-size: 16px; /* 16px未満だとスマホで拡大されるため */
+  color: var(--text); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 6px;
+}
+textarea { min-height: 9em; resize: vertical; line-height: 1.7; }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+.chips { margin-top: 8px; }
+.chips button.on { background: var(--accent); color: #fff; }
+
+.actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0; }
+.btn {
+  padding: 8px 18px; font: inherit; font-size: 0.9em;
+  color: var(--accent); background: var(--bg);
+  border: 1px solid var(--accent); border-radius: 6px; cursor: pointer;
+}
+.btn.primary { background: var(--accent); color: #fff; }
+.btn.danger { color: var(--danger); border-color: var(--danger); }
+.btn.small { padding: 2px 10px; font-size: 0.8em; }
+
+h2 { font-size: 1em; margin: 28px 0 0; padding-top: 16px; border-top: 1px solid var(--line); }
+h2:first-of-type { border-top: 0; }
+.muted { color: var(--muted); }
+.small { font-size: 0.8em; }
+.center { text-align: center; margin-top: 40px; }
+
+.toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+  max-width: calc(100% - 32px);
+  padding: 8px 16px; border-radius: 6px;
+  background: var(--text); color: var(--bg); font-size: 0.85em;
+}
